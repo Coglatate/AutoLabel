@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "repository": "example/service",
+  "repositoryId": 123456,
+  "baseBranch": "main",
+  "excludedPrefixes": ["generated/"],
+  "pathRules": [
+    {"prefix": "src/", "suffixes": [".py"], "labels": ["layer: backend"]}
+  ],
+  "issueTypes": {"Bug": "type: bug"},
+  "registry": {
+    "layer: backend": {"kind": "pull-request", "color": "006B75", "description": "Backend code", "owner": "autolabel", "protected": false, "additive": true},
+    "type: bug": {"kind": "issue", "color": "D73A4A", "description": "Bug report", "owner": "autolabel", "protected": false, "additive": false},
+    "merge: hold": {"kind": "pull-request", "color": "B60205", "description": "Merge control", "owner": "human", "protected": true, "additive": false}
+  }
+}
