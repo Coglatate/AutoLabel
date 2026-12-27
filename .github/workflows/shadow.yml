@@ -27,7 +27,7 @@ jobs:
       - name: Require an immutable tool revision
         env:
           TOOL_REVISION: ${{ inputs.tool-revision }}
-        run: '[[ "$TOOL_REVISION" =~ ^[0-9a-f]{40}$ ]]'
+        run: '[[ "$TOOL_REVISION" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
